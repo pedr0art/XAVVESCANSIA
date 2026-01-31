@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dks6tiqvxne44"]
+
+[ext_resource type="PackedScene" uid="uid://dnr1j0bfnesg6" path="res://objects/key_listener.tscn" id="1_qc6i3"]
+[ext_resource type="PackedScene" uid="uid://bimx55gjxjjl4" path="res://levels/game_ui.tscn" id="2_sklrn"]
+[ext_resource type="PackedScene" uid="uid://drdqyt5o8gotf" path="res://levels/score_press_text.tscn" id="3_d65c1"]
+
+[sub_resource type="Environment" id="Environment_d65c1"]
+background_mode = 3
+glow_enabled = true
+
+[node name="GameLevel" type="Node2D" unique_id=1945736127]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=651575614]
+
+[node name="KeyListener2" parent="." unique_id=2078829818 instance=ExtResource("1_qc6i3")]
+position = Vector2(-50, 280)
+frame = 1
+key_name = "button_down"
+
+[node name="KeyListener3" parent="." unique_id=411688116 instance=ExtResource("1_qc6i3")]
+position = Vector2(50, 280)
+frame = 2
+key_name = "button_up"
+
+[node name="KeyListener4" parent="." unique_id=106747380 instance=ExtResource("1_qc6i3")]
+position = Vector2(150, 280)
+frame = 3
+key_name = "button_right"
+
+[node name="KeyListener" parent="." unique_id=1274164395 instance=ExtResource("1_qc6i3")]
+position = Vector2(-150, 280)
+key_name = "button_left"
+
+[node name="GameUI" parent="." unique_id=6189769 instance=ExtResource("2_sklrn")]
+
+[node name="ScorePressText" parent="." unique_id=2090821472 instance=ExtResource("3_d65c1")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1535446483]
+environment = SubResource("Environment_d65c1")

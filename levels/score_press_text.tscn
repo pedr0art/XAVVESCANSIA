@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://drdqyt5o8gotf"]
+
+[ext_resource type="Script" uid="uid://bngucn058u5yl" path="res://levels/score_press_text.gd" id="1_1q03e"]
+
+[sub_resource type="Animation" id="Animation_jvdji"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ScoreLevelText:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_1q03e"]
+resource_name = "fall"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ScoreLevelText:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.033333335, 0.13333334, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f6l06"]
+_data = {
+&"RESET": SubResource("Animation_jvdji"),
+&"fall": SubResource("Animation_1q03e")
+}
+
+[node name="ScorePressText" type="Control" unique_id=2090821472]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1q03e")
+
+[node name="ScoreLevelText" type="RichTextLabel" parent="." unique_id=738410634]
+layout_mode = 0
+offset_left = -75.0
+offset_right = 63.0
+offset_bottom = 60.0
+bbcode_enabled = true
+text = "[center] PERFECT
+"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=628446131]
+libraries/ = SubResource("AnimationLibrary_f6l06")
+autoplay = &"fall"

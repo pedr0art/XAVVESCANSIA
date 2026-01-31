@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b6sxaaj1r1dsw"]
+
+[ext_resource type="Texture2D" uid="uid://chd85qm8kc7xx" path="res://art/arrows.webp" id="1_snaos"]
+[ext_resource type="Script" uid="uid://cilbmxl5nj2v7" path="res://objects/falling_key.gd" id="2_uuajb"]
+
+[node name="FallingKey" type="Sprite2D" unique_id=1022519553]
+texture = ExtResource("1_snaos")
+hframes = 4
+vframes = 3
+frame = 4
+script = ExtResource("2_uuajb")
+
+[node name="Timer" type="Timer" parent="." unique_id=682123295]
+wait_time = 10.0
+one_shot = true
+autostart = true

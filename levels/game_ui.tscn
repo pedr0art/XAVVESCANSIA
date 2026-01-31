@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bimx55gjxjjl4"]
+
+[ext_resource type="Script" uid="uid://th0h33xdt2h4" path="res://levels/game_ui.gd" id="1_451jp"]
+
+[node name="GameUI" type="Control" unique_id=6189769]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_451jp")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1245024659]
+
+[node name="ScoreLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=1121761376]
+unique_name_in_owner = true
+offset_left = 27.0
+offset_top = 19.0
+offset_right = 576.0
+offset_bottom = 59.0
+text = "0 pts"
+
+[node name="ComboLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=673595745]
+unique_name_in_owner = true
+offset_left = 27.0
+offset_top = 54.0
+offset_right = 576.0
+offset_bottom = 94.0
+text = "0x COMBO"
